@@ -30,6 +30,13 @@ export const contact = {
   phoneHref: '+917660886182',
   address: 'kodewar technologies, 4th Floor, Gupta Villa, 9-29-19/A, Balaji Nagar, Asilmetta, Visakhapatnam, Andhra Pradesh 530003',
   hours: 'Mon – Fri, 9:30 AM – 6:30 PM IST',
+  socials: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/kodewar-technologies/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/kodewarofficial/' },
+    { label: 'X / Twitter', href: 'https://x.com/Kodewarofficial' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595033158321' },
+    { label: 'WhatsApp', href: 'https://wa.me/917660886182' },
+  ],
 };
 
 export const stats = [
@@ -163,40 +170,47 @@ export const whyChooseUs = [
 
 export const projects = [
   {
-    title: 'Charu Jewels',
-    category: 'E-commerce · Brand Experience',
-    year: '2025',
-    image: '/assets/images/project-charu.jpg',
-    summary: 'A cinematic digital flagship for a heritage jewellery house, built for high-intent luxury buyers.',
-    metrics: ['+64% online enquiries', '1.2s LCP'],
-    tags: ['React', 'Shopify', 'Art Direction'],
+    title: 'Hyni Fashion Studios',
+    category: 'Fashion · E-commerce',
+    year: '2026',
+    image: '/assets/images/project-hyni.jpg',
+    liveUrl: 'https://hynifashionstudios.vercel.app/',
+    summary:
+      'A modern digital fashion experience for Hyni Fashion Studios, showcasing fashion collections through an elegant and user-friendly website.',
+    metrics: [],
+    tags: ['React', 'UI/UX Design', 'Responsive Design'],
   },
   {
-    title: 'DGMC Media',
-    category: 'Education · Digital Platform',
-    year: '2025',
-    image: '/assets/images/project-dgmc.jpg',
-    summary: 'Admissions platform and campaign system for one of India’s leading media colleges.',
-    metrics: ['3.4× applications', '12k monthly users'],
-    tags: ['Next.js', 'CMS', 'Performance'],
+    title: 'KonnectX',
+    category: 'Brand Identity · Digital Experience',
+    year: '2026',
+    image: '/assets/images/project-konnectx.jpg',
+    liveUrl: 'https://www.konnectkx.com/',
+    summary:
+      'A modern digital brand experience for KonnectX, featuring a distinctive visual identity, interactive design, and a premium web presence.',
+    metrics: [],
+    tags: ['React', 'Brand Identity', 'Web Design'],
   },
   {
-    title: 'House of Knots',
-    category: 'D2C · Commerce',
-    year: '2024',
-    image: '/assets/images/project-house.jpg',
-    summary: 'A tactile commerce experience that lets handcrafted rugs speak for themselves.',
-    metrics: ['+41% AOV', '38% faster checkout'],
-    tags: ['Headless commerce', 'UX', 'SEO'],
+    title: 'PK Entertainments',
+    category: 'Home Entertainment · Custom Design',
+    year: '2026',
+    image: '/assets/images/project-pk.jpg',
+    summary:
+      'A premium digital experience for custom home theatre design, showcasing personalised entertainment spaces, cinematic interiors, and home theatre solutions.',
+    metrics: [],
+    tags: ['Web Design', 'UI/UX', 'Home Theatre'],
   },
   {
-    title: 'CIBO Hospitality',
-    category: 'Hospitality · Growth',
-    year: '2024',
-    image: '/assets/images/project-cibo.jpg',
-    summary: 'Brand, website and always-on performance engine for a premium hospitality group.',
-    metrics: ['4.9× ROAS', '2.1× direct bookings'],
-    tags: ['Brand', 'Web', 'Performance'],
+    title: 'MAMMU Interiors',
+    category: 'Interior Design · Architecture',
+    year: '2026',
+    image: '/assets/images/project-mammu.jpg',
+    liveUrl: 'https://mammu.vercel.app/',
+    summary:
+      'A premium digital platform for MAMMU Interiors, showcasing modern interior design solutions, modular kitchens, living spaces, bedrooms, and complete turnkey interior transformations.',
+    metrics: [],
+    tags: ['React', 'Framer Motion', 'Responsive Design'],
   },
 ];
 

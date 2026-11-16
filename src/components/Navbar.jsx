@@ -193,7 +193,7 @@ export default function Navbar() {
                     Studio open · Mon–Fri, 9:30–18:30 IST
                   </p>
                   <div className="mobile-menu__socials">
-                    {contact.socials.map((social) => (
+                    {contact.socials?.map((social) => (
                       <a key={social.label} href={social.href} target="_blank" rel="noreferrer">
                         {social.label}
                         <ArrowUpRight size={11} />
