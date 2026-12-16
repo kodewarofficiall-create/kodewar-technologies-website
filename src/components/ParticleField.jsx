@@ -37,7 +37,7 @@ export default function ParticleField({ density = 58, className = '' }) {
       vx: (Math.random() - 0.5) * 0.16,
       vy: (Math.random() - 0.5) * 0.16,
       a: Math.random() * 0.45 + 0.12,
-      orange: Math.random() > 0.55,
+      bright: Math.random() > 0.55,
       phase: Math.random() * Math.PI * 2,
     });
 
@@ -67,16 +67,16 @@ export default function ParticleField({ density = 58, className = '' }) {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r + near * 1.2, 0, Math.PI * 2);
-        ctx.fillStyle = p.orange
-          ? `rgba(255, 92, 0, ${(p.a + near * 0.35) * pulse})`
-          : `rgba(255, 235, 220, ${(p.a * 0.6 + near * 0.2) * pulse})`;
+        ctx.fillStyle = p.bright
+          ? `rgba(229, 229, 229, ${(p.a + near * 0.35) * pulse})`
+          : `rgba(192, 192, 192, ${(p.a * 0.6 + near * 0.2) * pulse})`;
         ctx.fill();
 
         if (near > 0) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(pointer.x, pointer.y);
-          ctx.strokeStyle = `rgba(255, 92, 0, ${near * 0.12})`;
+          ctx.strokeStyle = `rgba(192, 192, 192, ${near * 0.14})`;
           ctx.lineWidth = 0.6;
           ctx.stroke();
         }

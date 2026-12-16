@@ -11,8 +11,6 @@ import {
   Layers,
   PenTool,
   Sparkles,
-  Star,
-  Zap,
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import Headline from '../components/Headline';
@@ -23,6 +21,7 @@ import HeroOrbital from '../components/HeroOrbital';
 import SectionHeading from '../components/SectionHeading';
 import CountUp from '../components/CountUp';
 import CTASection from '../components/CTASection';
+import TeamSection from '../components/TeamSection';
 import { clients, projects, services, stats, techStack, whyChooseUs } from '../data/site';
 import '../styles/home.css';
 
@@ -51,17 +50,17 @@ function HeroLandscape() {
       <svg viewBox="0 0 1440 280" preserveAspectRatio="none">
         <defs>
           <linearGradient id="hero-mountain-edge" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ff6b0f" stopOpacity=".15" />
-            <stop offset="48%" stopColor="#ff9b45" />
-            <stop offset="100%" stopColor="#ff6b0f" stopOpacity=".25" />
+            <stop offset="0%" stopColor="#444444" stopOpacity=".15" />
+            <stop offset="48%" stopColor="#E5E5E5" />
+            <stop offset="100%" stopColor="#C0C0C0" stopOpacity=".25" />
           </linearGradient>
           <linearGradient id="hero-mountain-fill-back" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#292522" stopOpacity=".88" />
-            <stop offset="100%" stopColor="#080808" stopOpacity=".98" />
+            <stop offset="0%" stopColor="#1A1A1A" stopOpacity=".88" />
+            <stop offset="100%" stopColor="#0A0A0A" stopOpacity=".98" />
           </linearGradient>
           <linearGradient id="hero-mountain-fill-front" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#171615" />
-            <stop offset="100%" stopColor="#050505" />
+            <stop offset="0%" stopColor="#141414" />
+            <stop offset="100%" stopColor="#000000" />
           </linearGradient>
         </defs>
         {/* distant mountain ridge */}
@@ -69,9 +68,9 @@ function HeroLandscape() {
         <path d="M0 205 95 174 160 188 258 143 330 165 430 112 505 151 600 103 690 151 790 91 875 132 980 76 1060 119 1160 65 1240 112 1340 57 1440 91" fill="none" stroke="url(#hero-mountain-edge)" strokeWidth="2" />
         {/* shadowed front ridge */}
         <path d="M0 230 125 195 220 213 340 169 430 195 555 151 655 187 770 137 875 174 1000 124 1110 164 1225 111 1335 143 1440 118V280H0Z" fill="url(#hero-mountain-fill-front)" />
-        <path d="m0 230 125-35 95 18 120-44 90 26 125-44 100 36 115-50 105 37 125-50 110 40 115-53 110 32" fill="none" stroke="#51443a" strokeOpacity=".48" strokeWidth="1.4" />
+        <path d="m0 230 125-35 95 18 120-44 90 26 125-44 100 36 115-50 105 37 125-50 110 40 115-53 110 32" fill="none" stroke="#444444" strokeOpacity=".6" strokeWidth="1.4" />
         {/* fine illuminated ridgelines */}
-        <path d="m80 222 115-29 78 13 92-33m175 14 96-39 85 24m110-38 90 26 94-41m80 15 80-33" fill="none" stroke="#a66a3d" strokeOpacity=".35" strokeWidth="1" />
+        <path d="m80 222 115-29 78 13 92-33m175 14 96-39 85 24m110-38 90 26 94-41m80 15 80-33" fill="none" stroke="#C0C0C0" strokeOpacity=".35" strokeWidth="1" />
       </svg>
     </div>
   );
@@ -458,6 +457,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <TeamSection max={3} page="home" viewAllHref="/about#team" />
 
       <CTASection />
     </>

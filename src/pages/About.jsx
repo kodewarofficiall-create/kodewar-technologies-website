@@ -1,23 +1,14 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import {
-  ArrowUpRight,
-  Award,
-  Compass,
-  Flag,
-  Globe2,
-  Quote,
-  Target,
-  Users,
-} from 'lucide-react';
+import { ArrowUpRight, Award, Quote } from 'lucide-react';
 import SEO from '../components/SEO';
 import Headline from '../components/Headline';
 import Reveal from '../components/Reveal';
-import SectionHeading from '../components/SectionHeading';
 import CountUp from '../components/CountUp';
 import CTASection from '../components/CTASection';
-import { achievements, journey, values } from '../data/site';
+import TeamSection from '../components/TeamSection';
+import { achievements, journey } from '../data/site';
 import '../styles/about.css';
 
 const facts = [
@@ -304,7 +295,7 @@ export default function About() {
             </Reveal>
             <Reveal delay={0.12}>
               <h2 id="journey-title" className="h2 journey__title">
-                Seven years of<br />building forward.
+                Since 2022,<br />building forward.
               </h2>
             </Reveal>
             <Reveal delay={0.18}>
@@ -392,6 +383,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <TeamSection page="about" layout="grid" />
 
       <CTASection
         eyebrow="Build with us"

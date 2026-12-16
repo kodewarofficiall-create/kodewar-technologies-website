@@ -53,9 +53,9 @@ function HeroLandscape() {
       <svg viewBox="0 0 1440 280" preserveAspectRatio="none">
         <defs>
           <linearGradient id="hero-mountain-edge" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ff6b0f" stopOpacity=".15" />
-            <stop offset="48%" stopColor="#ff9b45" />
-            <stop offset="100%" stopColor="#ff6b0f" stopOpacity=".25" />
+            <stop offset="0%" stopColor="#07B1CD" stopOpacity=".15" />
+            <stop offset="48%" stopColor="#5AD3DF" />
+            <stop offset="100%" stopColor="#07B1CD" stopOpacity=".25" />
           </linearGradient>
           <linearGradient id="hero-mountain-fill-back" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#292522" stopOpacity=".88" />

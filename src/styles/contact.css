@@ -23,7 +23,7 @@
   height: 560px;
   top: -180px;
   right: -40px;
-  background: rgba(255, 92, 0, 0.15);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .contact-hero__glow--two {
@@ -31,7 +31,7 @@
   height: 360px;
   bottom: -180px;
   left: 25%;
-  background: rgba(255, 92, 0, 0.08);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .contact-hero__panel {
@@ -52,7 +52,7 @@
   top: -120px;
   right: -80px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 92, 0, 0.4), transparent 70%);
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.4), transparent 70%);
   filter: blur(26px);
 }
 
@@ -110,7 +110,7 @@
   position: relative;
   height: 1px;
   margin: 22px 0 16px;
-  background: linear-gradient(90deg, rgba(255, 92, 0, 0.6), transparent);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.6), transparent);
 }
 
 .contact-hero__panel p {
@@ -159,14 +159,14 @@
   height: 42px;
   border-radius: 10px;
   color: var(--orange-warm);
-  background: rgba(255, 92, 0, 0.08);
-  border: 1px solid rgba(255, 92, 0, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
 }
 
 .contact-detail:hover .contact-detail__icon {
   transform: translateY(-2px) rotate(-4deg);
-  box-shadow: 0 12px 28px -14px rgba(255, 92, 0, 0.6);
+  box-shadow: 0 12px 28px -14px rgba(255, 255, 255, 0.6);
 }
 
 .contact-detail__label {
@@ -200,7 +200,7 @@ a.contact-detail__value:hover {
   display: block;
   margin-top: 5px;
   font-size: 0.7rem;
-  color: #666;
+  color: var(--grey-dim);
 }
 
 .contact-detail .link-arrow {
@@ -243,7 +243,7 @@ a.contact-detail__value:hover {
 .contact-socials__link:hover {
   color: var(--orange-warm);
   border-color: var(--orange-line);
-  background: rgba(255, 92, 0, 0.06);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 /* ---------- form panel ---------- */
@@ -265,7 +265,7 @@ a.contact-detail__value:hover {
   left: 10%;
   right: 10%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 92, 0, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
 }
 
 .contact-panel__corner {
@@ -275,7 +275,7 @@ a.contact-detail__value:hover {
   top: -140px;
   right: -100px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 92, 0, 0.22), transparent 70%);
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.22), transparent 70%);
   filter: blur(24px);
   pointer-events: none;
 }
@@ -315,8 +315,8 @@ a.contact-detail__value:hover {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #39d98a;
-  box-shadow: 0 0 8px rgba(57, 217, 138, 0.8);
+  background: var(--silver);
+  box-shadow: 0 0 8px rgba(192, 192, 192, 0.8);
   animation: pulseDot 2.4s ease-in-out infinite;
 }
 
@@ -333,7 +333,7 @@ a.contact-detail__value:hover {
   min-width: 200px;
   font-size: 0.68rem;
   line-height: 1.55;
-  color: #666;
+  color: var(--grey-dim);
 }
 
 .contact-form__footer .btn[disabled] {
@@ -355,9 +355,9 @@ a.contact-detail__value:hover {
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  color: #39d98a;
-  background: rgba(57, 217, 138, 0.09);
-  border: 1px solid rgba(57, 217, 138, 0.28);
+  color: var(--silver-light);
+  background: rgba(192, 192, 192, 0.09);
+  border: 1px solid rgba(192, 192, 192, 0.28);
   margin-bottom: 6px;
 }
 
@@ -415,14 +415,14 @@ a.contact-detail__value:hover {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(8, 8, 8, 0.15), rgba(8, 8, 8, 0.7)),
-    radial-gradient(ellipse at 45% 55%, rgba(255, 92, 0, 0.22), transparent 58%);
+    radial-gradient(ellipse at 45% 55%, rgba(255, 255, 255, 0.22), transparent 58%);
 }
 
 .contact-map__grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 92, 0, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 92, 0, 0.07) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
 }
@@ -438,7 +438,7 @@ a.contact-detail__value:hover {
   padding: 9px 13px;
   border-radius: 999px;
   background: rgba(10, 9, 8, 0.85);
-  border: 1px solid rgba(255, 92, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   backdrop-filter: blur(10px);
   color: #fff;
   font-size: 0.7rem;
@@ -458,7 +458,7 @@ a.contact-detail__value:hover {
   height: 7px;
   border-radius: 50%;
   background: var(--orange);
-  box-shadow: 0 0 0 0 rgba(255, 92, 0, 0.6);
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
   animation: mapPulse 2.4s ease-out infinite;
 }
 
@@ -587,7 +587,7 @@ a.contact-detail__value:hover {
 .contact-signoff {
   position: relative;
   border-top: 1px solid var(--line);
-  background: radial-gradient(ellipse 80% 120% at 50% 130%, rgba(255, 92, 0, 0.16), transparent 70%),
+  background: radial-gradient(ellipse 80% 120% at 50% 130%, rgba(255, 255, 255, 0.16), transparent 70%),
     #080808;
   padding: clamp(52px, 7vw, 92px) 0;
   overflow: hidden;
@@ -644,13 +644,13 @@ a.contact-detail__value:hover {
 
 @keyframes mapPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 92, 0, 0.6);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(255, 92, 0, 0);
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 92, 0, 0);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
   }
 }
 
@@ -774,10 +774,10 @@ a.contact-detail__value:hover {
   align-items: flex-start;
   gap: 10px;
   padding: 14px 16px;
-  border: 1px solid rgba(255, 77, 77, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 11px;
-  background: rgba(255, 77, 77, 0.08);
-  color: #ffb3b3;
+  background: rgba(255, 255, 255, 0.08);
+  color: #E5E5E5;
   font-size: 0.82rem;
   line-height: 1.6;
 }

@@ -71,6 +71,7 @@ export default function ContactForm() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [submitError, setSubmitError] = useState('');
+  const [mailtoFallback, setMailtoFallback] = useState(false);
   const [searchParams] = useSearchParams();
   const submitting = useRef(false);
   const mounted = useRef(true);
@@ -142,10 +143,27 @@ export default function ContactForm() {
     }
 
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-      setStatus('error');
-      setSubmitError(
-        'The contact form is not configured yet. Please add the EmailJS environment variables, or email us directly.'
-      );
+      // EmailJS is optional. Without it, open a prefilled email so the enquiry
+      // still reaches the team instead of failing silently.
+      const subject = `Project enquiry — ${values.service}`;
+      const body = [
+        `Name: ${values.name.trim()}`,
+        `Email: ${values.email.trim()}`,
+        `Phone: ${values.phone.trim()}`,
+        `Company: ${values.company.trim() || 'Not provided'}`,
+        `Service: ${values.service}`,
+        `Budget: ${values.budget || 'Not specified'}`,
+        `Timeline: ${values.timeline || 'Not specified'}`,
+        '',
+        values.message.trim(),
+      ].join('\n');
+      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`;
+      setMailtoFallback(true);
+      setStatus('success');
+      setValues(EMPTY);
+      setErrors({});
       return;
     }
 
@@ -174,6 +192,7 @@ export default function ContactForm() {
       );
 
       if (!mounted.current) return;
+      setMailtoFallback(false);
       setStatus('success');
       setValues(EMPTY);
       setErrors({});
@@ -195,6 +214,7 @@ export default function ContactForm() {
     setErrors({});
     setStatus('idle');
     setSubmitError('');
+    setMailtoFallback(false);
   };
 
   return (
@@ -212,10 +232,14 @@ export default function ContactForm() {
             aria-live="polite"
           >
             <div className="contact-success__icon"><CheckCircle2 size={30} /></div>
-            <span className="section-index">Message submitted</span>
+            <span className="section-index">
+              {mailtoFallback ? 'Email draft ready' : 'Message submitted'}
+            </span>
             <h3 className="h3">Thank you for contacting KODEWAR TECHNOLOGIES.</h3>
             <p>
-              Your message has been submitted successfully. Our team will get back to you soon.
+              {mailtoFallback
+                ? 'Your email app has been opened with your enquiry. Send the drafted email and our team will get back to you soon.'
+                : 'Your message has been submitted successfully. Our team will get back to you soon.'}
             </p>
             <div className="contact-success__actions">
               <a href={`mailto:${contact.email}`} className="btn btn--primary">

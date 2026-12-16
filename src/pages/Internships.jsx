@@ -144,9 +144,9 @@ export default function Internships() {
         className="intern-hero"
       >
         <Reveal delay={0.68} className="page-hero__actions page-hero__actions--spaced">
-          <a href={APPLY_LINK} className="btn btn--primary">
+          <Link to={APPLY_LINK} className="btn btn--primary">
             Apply now <ArrowUpRight size={17} />
-          </a>
+          </Link>
           <a href="#domains" className="btn btn--ghost">
             Explore domains <ArrowRight size={16} />
           </a>

@@ -43,7 +43,7 @@ export const stats = [
   { value: 50, suffix: '+', label: 'Products delivered' },
   { value: 30, suffix: '+', label: 'Global clients' },
   { value: 15, suffix: '+', label: 'Specialists in-house' },
-  { value: 5, suffix: ' yrs', label: 'Engineering excellence' },
+  { value: 4, suffix: ' yrs', label: 'Engineering excellence' },
 ];
 
 export const services = [

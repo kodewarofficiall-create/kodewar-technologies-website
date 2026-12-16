@@ -1,11 +1,11 @@
-import React from "react";
+import { Link } from "react-router-dom";
 import {
   FiLock,
   FiUsers,
   FiArrowLeft,
   FiClock
 } from "react-icons/fi";
-import "../styles/CommonSoon.css"
+import "../styles/CommonSoon.css";
 
 const EmployeeLogin = () => {
   return (
@@ -60,10 +60,10 @@ const EmployeeLogin = () => {
         </div>
 
         {/* Button */}
-        <a href="/" className="employee-home-btn">
+        <Link to="/" className="employee-home-btn">
           <FiArrowLeft />
           Back to Home
-        </a>
+        </Link>
 
         <div className="employee-footer">
           © 2026 KODEWAR TECHNOLOGIES. All Rights Reserved.

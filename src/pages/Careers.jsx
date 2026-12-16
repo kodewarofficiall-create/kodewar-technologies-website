@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import {
+  AlertCircle,
   ArrowRight,
   ArrowUpRight,
   Briefcase,
@@ -80,24 +82,35 @@ const hiringSteps = [
 
 const departments = ['All roles', 'Engineering', 'Design', 'Growth'];
 
-function ApplicationForm({ role, onSuccess }) {
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+function ApplicationForm({ role }) {
   const [values, setValues] = useState({ name: '', email: '', portfolio: '', message: '' });
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
   const [status, setStatus] = useState('idle');
+  const submitting = useRef(false);
 
   useEffect(() => {
     setValues({ name: '', email: '', portfolio: '', message: '' });
     setErrors({});
+    setSubmitError('');
     setStatus('idle');
+    submitting.current = false;
   }, [role]);
 
   const update = (field) => (e) => {
     setValues((v) => ({ ...v, [field]: e.target.value }));
+    setSubmitError('');
     if (errors[field]) setErrors((e2) => ({ ...e2, [field]: undefined }));
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    if (submitting.current || status === 'sending') return;
+
     const next = {};
     if (!values.name.trim()) next.name = 'Please tell us your name.';
     if (!values.email.trim()) next.email = 'An email address is required.';
@@ -106,21 +119,65 @@ function ApplicationForm({ role, onSuccess }) {
     setErrors(next);
     if (Object.keys(next).length) return;
 
+    const subject = `${role.type} application — ${role.title}`;
+    const body = [
+      `Role: ${role.title} (${role.type})`,
+      `Name: ${values.name.trim()}`,
+      `Email: ${values.email.trim()}`,
+      `Portfolio / CV: ${values.portfolio.trim() || 'Not provided'}`,
+      '',
+      values.message.trim(),
+    ].join('\n');
+
+    submitting.current = true;
     setStatus('sending');
-    setTimeout(() => {
+    setSubmitError('');
+
+    try {
+      if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY) {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            from_name: values.name.trim(),
+            from_email: values.email.trim(),
+            phone: 'Not provided',
+            company: 'Not provided',
+            service: subject,
+            budget: 'Not specified',
+            timeline: 'Not specified',
+            message: values.message.trim(),
+            portfolio: values.portfolio.trim() || 'Not provided',
+            to_email: contact.careersEmail,
+            page_url: window.location.href,
+            sent_at: new Date().toLocaleString('en-IN'),
+          },
+          { publicKey: EMAILJS_PUBLIC_KEY }
+        );
+      } else {
+        window.location.href = `mailto:${contact.careersEmail}?subject=${encodeURIComponent(
+          subject
+        )}&body=${encodeURIComponent(body)}`;
+      }
       setStatus('success');
-      onSuccess?.();
-    }, 1100);
+    } catch (error) {
+      setStatus('error');
+      setSubmitError(
+        `We could not send your application right now. Please email ${contact.careersEmail} directly.`
+      );
+    } finally {
+      submitting.current = false;
+    }
   };
 
   if (status === 'success') {
     return (
       <div className="form-success">
         <CheckCircle2 size={26} />
-        <strong>Application received.</strong>
+        <strong>Application ready.</strong>
         <p>
-          Thanks for putting your hand up for <span>{role.title}</span>. Our people team will review
-          your profile and reply within 5 working days.
+          Thanks for putting your hand up for <span>{role.title}</span>. Our people team reviews every
+          profile and replies within 5 working days.
         </p>
         <a href={`mailto:${contact.careersEmail}`} className="link-arrow">
           Questions? {contact.careersEmail} <ArrowUpRight size={15} />
@@ -187,6 +244,12 @@ function ApplicationForm({ role, onSuccess }) {
           />
           {errors.message && <span className="field__error" id="apply-message-error">{errors.message}</span>}
         </div>
+        {submitError && (
+          <div className="contact-form__error field--full" role="alert">
+            <AlertCircle size={17} />
+            <span>{submitError}</span>
+          </div>
+        )}
         <div className="field--full apply__submit">
           <button type="submit" className="btn btn--primary" disabled={status === 'sending'}>
             {status === 'sending' ? (
@@ -518,14 +581,7 @@ export default function Careers() {
         onClose={() => setRole(null)}
         title={role?.type === 'Internship' ? 'Internship application' : 'Job application'}
       >
-        {role && (
-          <ApplicationForm
-            role={role}
-            onSuccess={() => {
-              /* success state handles the rest */
-            }}
-          />
-        )}
+        {role && <ApplicationForm role={role} />}
       </Modal>
     </>
   );

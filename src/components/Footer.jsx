@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import "../styles/kodewar-footer.css";
 const logo = "/assets/emblem.png";
@@ -18,7 +17,6 @@ import {
 import {
   FiArrowUpRight,
   FiMapPin,
-  FiArrowUp,
 } from "react-icons/fi";
 
 const socialLinks = [

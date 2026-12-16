@@ -19,7 +19,7 @@
   height: 600px;
   top: -220px;
   right: -80px;
-  background: rgba(255, 92, 0, 0.12);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .service-hero__panel {
@@ -80,7 +80,7 @@
 }
 
 .service-hero__row:hover {
-  background: rgba(255, 92, 0, 0.06);
+  background: rgba(255, 255, 255, 0.06);
   padding-left: 24px;
 }
 
@@ -101,7 +101,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: rgba(255, 92, 0, 0.45);
+  background: rgba(255, 255, 255, 0.45);
   transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 
@@ -162,14 +162,14 @@
   height: 46px;
   border-radius: 12px;
   color: var(--orange-warm);
-  background: linear-gradient(150deg, rgba(255, 92, 0, 0.16), rgba(255, 92, 0, 0.03));
-  border: 1px solid rgba(255, 92, 0, 0.24);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.24);
   transition: transform 0.45s var(--ease), box-shadow 0.45s ease;
 }
 
 .service-tile:hover .service-tile__icon {
   transform: translateY(-3px) rotate(-5deg) scale(1.06);
-  box-shadow: 0 14px 32px -14px rgba(255, 92, 0, 0.75);
+  box-shadow: 0 14px 32px -14px rgba(255, 255, 255, 0.75);
 }
 
 .service-tile__number {
@@ -249,7 +249,7 @@
   right: 24px;
   top: 34px;
   height: 1px;
-  background: linear-gradient(90deg, var(--orange-line), rgba(255, 92, 0, 0.08));
+  background: linear-gradient(90deg, var(--orange-line), rgba(255, 255, 255, 0.08));
 }
 
 .process-step {
@@ -267,9 +267,9 @@
   height: 42px;
   border-radius: 50%;
   background: #0c0b0b;
-  border: 1px solid rgba(255, 92, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   color: var(--orange-warm);
-  box-shadow: 0 0 0 8px #080808, 0 0 24px -6px rgba(255, 92, 0, 0.45);
+  box-shadow: 0 0 0 8px #080808, 0 0 24px -6px rgba(255, 255, 255, 0.45);
   transition: background 0.35s ease, color 0.35s ease;
 }
 
@@ -335,8 +335,8 @@
 }
 
 .engagement-card.is-highlight {
-  border-color: rgba(255, 92, 0, 0.34);
-  background: radial-gradient(ellipse at 100% 0%, rgba(255, 92, 0, 0.13), transparent 58%),
+  border-color: rgba(255, 255, 255, 0.34);
+  background: radial-gradient(ellipse at 100% 0%, rgba(255, 255, 255, 0.13), transparent 58%),
     rgba(255, 255, 255, 0.025);
 }
 
@@ -355,7 +355,7 @@
   text-transform: uppercase;
   color: var(--orange-warm);
   padding: 5px 9px;
-  border: 1px solid rgba(255, 92, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 999px;
 }
 
@@ -415,7 +415,7 @@
   padding: 30px 32px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: linear-gradient(110deg, rgba(255, 92, 0, 0.07), transparent 55%);
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.07), transparent 55%);
 }
 
 .services-note__title {
@@ -449,8 +449,8 @@
   height: 52px;
   border-radius: 13px;
   color: var(--orange-warm);
-  background: rgba(255, 92, 0, 0.1);
-  border: 1px solid rgba(255, 92, 0, 0.26);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.26);
 }
 
 .service-detail__tagline {

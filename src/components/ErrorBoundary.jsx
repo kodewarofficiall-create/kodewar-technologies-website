@@ -30,8 +30,8 @@ export default class ErrorBoundary extends Component {
           display: 'grid',
           placeItems: 'center',
           padding: '24px',
-          background: '#070707',
-          color: '#f5f5f5',
+          background: '#000000',
+          color: '#C0C0C0',
           textAlign: 'center',
         }}
       >
@@ -39,7 +39,7 @@ export default class ErrorBoundary extends Component {
           <h1 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>
             Something went wrong
           </h1>
-          <p style={{ color: '#a9a9a9', marginBottom: '24px' }}>
+          <p style={{ color: '#8A8A8A', marginBottom: '24px' }}>
             An unexpected error interrupted this page. Reloading usually fixes it.
           </p>
           <button
@@ -48,9 +48,10 @@ export default class ErrorBoundary extends Component {
             style={{
               padding: '12px 22px',
               borderRadius: '10px',
-              border: '1px solid rgba(255, 92, 0, 0.6)',
-              background: 'rgba(255, 92, 0, 0.12)',
-              color: '#ff8a3d',
+              border: '1px solid #444444',
+              background: 'linear-gradient(120deg, #8A8A8A 0%, #F5F5F5 35%, #C0C0C0 100%)',
+              color: '#000000',
+              fontWeight: 600,
               font: 'inherit',
               cursor: 'pointer',
             }}

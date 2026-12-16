@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -105,7 +105,6 @@ export default function Services() {
   const [active, setActive] = useState(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const reduce = useReducedMotion();
 
   useEffect(() => {
     const slug = location.hash.replace('#', '');
@@ -208,7 +207,7 @@ export default function Services() {
               return (
                 <Reveal key={service.slug} delay={(i % 4) * 0.07} className="service-tile-wrap">
                   <TiltCard className="service-tile-card" max={4} scale={1.005}>
-                    <article className="card service-tile">
+                    <article id={service.slug} className="card service-tile">
                       <div className="card__surface service-tile__inner">
                         <div className="service-tile__top">
                           <span className="service-tile__icon"><Icon size={22} /></span>

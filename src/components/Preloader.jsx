@@ -10,6 +10,7 @@ export default function Preloader({ onComplete }) {
     const duration = reduce ? 350 : 1850;
     const start = performance.now();
     let raf = 0;
+    const timers = [];
 
     const tick = (now) => {
       const p = Math.min((now - start) / duration, 1);
@@ -17,14 +18,19 @@ export default function Preloader({ onComplete }) {
       if (p < 1) {
         raf = requestAnimationFrame(tick);
       } else {
-        setTimeout(() => {
-          setVisible(false);
-          setTimeout(onComplete, 420);
-        }, 180);
+        timers.push(
+          setTimeout(() => {
+            setVisible(false);
+            timers.push(setTimeout(onComplete, 420));
+          }, 180)
+        );
       }
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      timers.forEach((timer) => clearTimeout(timer));
+    };
   }, [onComplete, reduce]);
 
   return (
